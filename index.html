@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>אביהו הגנן היהודי · גינון, עיצוב ואחזקת גינות בצפת והסביבה</title>
+<meta name="description" content="אביהו הגנן היהודי — גנן מנוסה בצפת והסביבה. תכנון ועיצוב גינות, שיקום מדשאות, דשא סינטטי, שתילת עצים, גיזום ואחזקה חודשית. קטלוג צמחים ענק עם מחירים, ישר ממשתלת נופר וממשתלות נוספות. 052-236-4264.">
+<meta name="theme-color" content="#1f4d2e">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<meta property="og:title" content="אביהו הגנן היהודי · גינון ואחזקת גינות בצפת והסביבה">
+<meta property="og:description" content="גנן מנוסה · עיצוב ואחזקת גינות · דשא סינטטי · קטלוג צמחים ענק עם מחירים, ממשתלת נופר וממשתלות נוספות.">
+<meta property="og:image" content="img/lush-garden-hero.jpg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800;900&family=Suez+One&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/lush-garden-hero.jpg" fetchpriority="high">
+
+<style>
+  :root{
+    --cream:#f7f4ec; --paper:#fffdf8;
+    --ink:#1d271b; --ink-soft:#4c5a44;
+    --green-deep:#1f4d2e; --green:#2e7d43; --leaf:#5cab50; --leaf-soft:#8fd07f;
+    --sand:#e7d9bd; --sand-2:#d8c49b; --wood:#8a6a43;
+    --gold:#c8a24a; --wa:#25d366;
+    --shadow:0 16px 44px -22px rgba(20,30,12,.5);
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:'Heebo',system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--ink);background:var(--cream);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  img{max-width:100%;display:block;height:auto}
+  a{color:inherit}
+  h1,h2,h3{font-family:'Suez One',serif;font-weight:400;line-height:1.15;margin:0;letter-spacing:-.01em}
+  .wrap{max-width:1180px;margin:0 auto;padding-inline:1.1rem}
+  section{padding:4.5rem 0;position:relative}
+  .eyebrow{display:inline-block;font-weight:800;font-size:.8rem;letter-spacing:.14em;color:var(--green);margin-bottom:.5rem}
+  h2.title{font-size:clamp(1.7rem,4.2vw,2.7rem);color:var(--green-deep);margin-bottom:.5rem}
+  .lede{font-size:1.08rem;color:var(--ink-soft);max-width:62ch;margin:0 0 2.2rem}
+
+  /* NAV */
+  .nav{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(247,244,236,.85);backdrop-filter:blur(10px) saturate(140%);border-bottom:1px solid rgba(31,77,46,.08)}
+  .nav-in{max-width:1180px;margin:0 auto;padding:.5rem 1.1rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+  .brand{display:flex;align-items:center;gap:.6rem;text-decoration:none}
+  .brand img{width:44px;height:44px;border-radius:50%;object-fit:cover;background:var(--green-deep);box-shadow:0 3px 10px rgba(20,30,12,.25)}
+  .brand b{font-family:'Suez One',serif;font-weight:400;color:var(--green-deep);font-size:1.05rem;line-height:1.1}
+  .brand small{display:block;font-size:.72rem;color:var(--ink-soft);font-family:'Heebo';font-weight:500}
+  .nav-links{display:none;gap:1.3rem;font-size:.95rem;font-weight:500}
+  .nav-links a{text-decoration:none;color:var(--ink-soft)}
+  .nav-links a:hover{color:var(--green)}
+  .nav-phone{display:none;align-items:center;gap:.4rem;font-weight:800;color:var(--green-deep);text-decoration:none;font-size:1rem}
+  @media(min-width:900px){.nav-links{display:flex}.nav-phone{display:inline-flex}}
+
+  /* buttons */
+  .btn{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 1.3rem;border-radius:99px;font-weight:800;font-size:1rem;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .15s,box-shadow .15s,background .15s}
+  .btn:hover{transform:translateY(-1px)}
+  .btn svg{width:18px;height:18px}
+  .btn-wa{background:var(--wa);color:#053d1c;box-shadow:0 8px 22px -8px rgba(37,211,102,.6)}
+  .btn-call{background:var(--green-deep);color:#fff}
+  .btn-ghost{background:transparent;border-color:rgba(31,77,46,.3);color:var(--green-deep)}
+  .btn-sm{padding:.5rem .9rem;font-size:.85rem}
+
+  /* HERO */
+  .hero{position:relative;min-height:92vh;display:flex;align-items:flex-end;color:#fff;overflow:hidden;isolation:isolate}
+  .hero-bg{position:absolute;inset:0;z-index:-2;background:#1f4d2e url('img/lush-garden-hero.jpg') center/cover no-repeat}
+  .hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,40,22,.15) 0%,rgba(15,40,22,.1) 40%,rgba(15,40,22,.72) 78%,rgba(15,40,22,.92) 100%)}
+  .hero-in{position:relative;z-index:1;max-width:1180px;width:100%;margin:0 auto;padding:7rem 1.1rem 2.4rem}
+  .hero-eyebrow{display:inline-flex;align-items:center;gap:.5rem;background:rgba(92,171,80,.25);border:1px solid rgba(143,208,127,.6);color:#dff3d6;padding:.3rem .8rem;border-radius:99px;font-weight:700;font-size:.85rem}
+  .hero h1{font-size:clamp(2.1rem,7vw,4rem);margin:.8rem 0 .5rem;text-shadow:0 4px 26px rgba(0,0,0,.5);max-width:16ch}
+  .hero p.sub{font-size:clamp(1.05rem,2.4vw,1.4rem);max-width:34ch;margin:0 0 1.5rem;color:rgba(255,255,255,.94);text-shadow:0 2px 16px rgba(0,0,0,.5);font-weight:500}
+  .hero-cta{display:flex;gap:.6rem;flex-wrap:wrap}
+  .hero-meta{margin-top:1.3rem;display:flex;flex-wrap:wrap;gap:.5rem .9rem;font-size:.92rem;color:rgba(255,255,255,.9)}
+  .hero-meta span{display:inline-flex;align-items:center;gap:.4rem}
+  .hero-meta i{width:6px;height:6px;border-radius:50%;background:var(--leaf-soft)}
+
+  /* SERVICES */
+  .services{background:var(--paper)}
+  .svc-grid{display:grid;gap:1rem;grid-template-columns:1fr}
+  @media(min-width:620px){.svc-grid{grid-template-columns:repeat(2,1fr)}}
+  @media(min-width:980px){.svc-grid{grid-template-columns:repeat(3,1fr)}}
+  .svc{background:var(--cream);border:1px solid var(--sand);border-radius:var(--radius);padding:1.4rem;transition:transform .18s,box-shadow .18s}
+  .svc:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+  .svc .ic{font-size:2rem;margin-bottom:.5rem}
+  .svc h3{font-family:'Heebo';font-weight:800;font-size:1.2rem;color:var(--green-deep);margin-bottom:.3rem}
+  .svc p{margin:0;color:var(--ink-soft);font-size:.97rem}
+
+  /* CATALOG */
+  .catalog{background:linear-gradient(180deg,var(--cream),#eef0e4)}
+  .cat-note{background:#fff7e6;border:1px solid var(--gold);border-radius:12px;padding:.8rem 1rem;font-size:.92rem;color:#6b541d;margin-bottom:1.2rem}
+  .cat-tools{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.2rem;align-items:center}
+  .cat-search{flex:1;min-width:180px;padding:.6rem .9rem;border:1px solid var(--sand-2);border-radius:99px;font-family:'Heebo';font-size:.95rem;background:#fff}
+  .chip{border:1px solid var(--sand-2);background:#fff;color:var(--ink-soft);padding:.4rem .85rem;border-radius:99px;font-family:'Heebo';font-weight:600;font-size:.88rem;cursor:pointer;transition:.15s;white-space:nowrap}
+  .chip:hover{border-color:var(--green)}
+  .chip.active{background:var(--green-deep);color:#fff;border-color:var(--green-deep)}
+  .cat-grid{display:grid;gap:.7rem;grid-template-columns:repeat(2,1fr)}
+  @media(min-width:680px){.cat-grid{grid-template-columns:repeat(3,1fr)}}
+  @media(min-width:1000px){.cat-grid{grid-template-columns:repeat(4,1fr)}}
+  .item{background:#fff;border:1px solid var(--sand);border-radius:14px;padding:.9rem;display:flex;flex-direction:column;gap:.25rem;transition:transform .15s,box-shadow .15s}
+  .item:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+  .item.hide{display:none}
+  .item .nm{font-weight:700;color:var(--ink);font-size:1rem;line-height:1.25}
+  .item .desc{font-size:.82rem;color:var(--ink-soft);flex:1}
+  .item .pr{font-family:'Suez One',serif;color:var(--green-deep);font-size:1.15rem;margin-top:.2rem}
+  .item .pr span{font-family:'Heebo';font-size:.72rem;color:var(--ink-soft);font-weight:600}
+  .item .order{margin-top:.4rem;display:inline-flex;align-items:center;justify-content:center;gap:.35rem;background:var(--wa);color:#053d1c;font-weight:800;font-size:.82rem;padding:.45rem;border-radius:9px;text-decoration:none}
+  .cat-count{font-size:.85rem;color:var(--ink-soft);margin-top:1rem}
+  .cat-src{margin-top:.4rem;font-weight:600;color:var(--green-deep)}
+
+  /* WHY */
+  .why{background:var(--green-deep);color:#fff;position:relative;overflow:hidden}
+  .why::before{content:"";position:absolute;inset:0;background:radial-gradient(800px 460px at 85% -10%,rgba(143,208,127,.22),transparent 60%);pointer-events:none}
+  .why h2{color:#fff}.why .eyebrow{color:var(--leaf-soft)}
+  .why-grid{display:grid;gap:1rem;grid-template-columns:1fr}
+  @media(min-width:720px){.why-grid{grid-template-columns:repeat(2,1fr)}}
+  @media(min-width:1040px){.why-grid{grid-template-columns:repeat(4,1fr)}}
+  .why-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:var(--radius);padding:1.3rem}
+  .why-card .ic{font-size:1.7rem;margin-bottom:.4rem}
+  .why-card h3{font-family:'Heebo';font-weight:800;font-size:1.12rem;color:var(--leaf-soft);margin-bottom:.3rem}
+  .why-card p{margin:0;font-size:.95rem;color:rgba(255,255,255,.85)}
+
+  /* MAINTENANCE */
+  .maint-card{background:var(--paper);border:1px solid var(--sand);border-radius:20px;box-shadow:var(--shadow);padding:2rem;display:grid;gap:1.4rem;align-items:center}
+  @media(min-width:840px){.maint-card{grid-template-columns:1.1fr .9fr}}
+  .maint-list{margin:.6rem 0 0;padding:0;list-style:none}
+  .maint-list li{padding:.45rem 0;padding-inline-start:1.7rem;position:relative;color:var(--ink-soft)}
+  .maint-list li::before{content:"🌿";position:absolute;inset-inline-start:0}
+  .maint-media{border-radius:16px;overflow:hidden;aspect-ratio:4/3;background:var(--sand)}
+  .maint-media img{width:100%;height:100%;object-fit:cover}
+
+  /* GALLERY */
+  .gallery{background:var(--paper)}
+  .g-grid{display:grid;gap:.6rem;grid-template-columns:repeat(2,1fr)}
+  @media(min-width:700px){.g-grid{grid-template-columns:repeat(3,1fr)}}
+  @media(min-width:1000px){.g-grid{grid-template-columns:repeat(4,1fr)}}
+  .g-grid figure{margin:0;border-radius:12px;overflow:hidden;cursor:zoom-in;position:relative;background:var(--sand);aspect-ratio:1/1}
+  .g-grid img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+  .g-grid figure:hover img{transform:scale(1.06)}
+  .g-grid .tall{grid-row:span 2;aspect-ratio:1/2}
+
+  /* CONTACT */
+  .contact{background:linear-gradient(135deg,var(--green) 0%,var(--green-deep) 100%);color:#fff;position:relative;overflow:hidden}
+  .contact::before{content:"";position:absolute;inset:0;background:url('img/design-stepping-stones.jpg') center/cover;opacity:.13;mix-blend-mode:luminosity}
+  .contact-grid{display:grid;gap:1.6rem;position:relative}
+  @media(min-width:840px){.contact-grid{grid-template-columns:1fr 1fr;gap:2.6rem}}
+  .contact h2{color:#fff}
+  .contact-line{display:flex;align-items:center;gap:.7rem;font-size:1.08rem;margin:.6rem 0}
+  .contact-line .ic{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.13);display:inline-flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.25)}
+  .form{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:18px;padding:1.5rem;backdrop-filter:blur(8px)}
+  .form label{display:block;font-size:.85rem;margin:.5rem 0 .25rem;font-weight:600}
+  .form input,.form textarea{width:100%;padding:.7rem .9rem;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.95);color:#1d271b;font-family:'Heebo';font-size:.95rem}
+  .form .btn{width:100%;justify-content:center;margin-top:1rem}
+
+  /* FOOTER */
+  footer{background:#16361f;color:rgba(255,255,255,.78);text-align:center;padding:2.6rem 1.1rem 6rem;font-size:.95rem}
+  footer a{color:var(--leaf-soft);text-decoration:none}
+  footer p{margin:.35rem 0}
+
+  /* sticky mobile cta */
+  .sticky{position:fixed;inset-inline:0;inset-block-end:0;z-index:60;display:flex;gap:.5rem;padding:.55rem .7rem calc(.55rem + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(247,244,236,0),rgba(247,244,236,.97) 32%)}
+  .sticky .btn{flex:1;justify-content:center}
+  @media(min-width:900px){.sticky{display:none}}
+
+  /* lightbox */
+  .lb{position:fixed;inset:0;background:rgba(10,18,8,.94);display:none;align-items:center;justify-content:center;z-index:120;padding:1rem}
+  .lb.open{display:flex}
+  .lb img{max-width:100%;max-height:90vh;border-radius:8px}
+  .lb button{position:absolute;top:1rem;inset-inline-end:1rem;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;font-size:1.4rem;cursor:pointer}
+  .reveal{opacity:0;transform:translateY(18px);transition:.7s}
+  .reveal.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-in">
+    <a href="#" class="brand">
+      <img src="img/logo-mascot.png" alt="הגנן היהודי">
+      <span><b>אביהו הגנן היהודי</b><small>אחזקה ושיקום גינות · צפת והסביבה</small></span>
+    </a>
+    <div class="nav-links">
+      <a href="#services">שירותים</a>
+      <a href="#catalog">קטלוג</a>
+      <a href="#why">למה אני</a>
+      <a href="#gallery">גלריה</a>
+      <a href="#contact">צור קשר</a>
+    </div>
+    <a href="tel:+972522364264" class="nav-phone">☎ 052-236-4264</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-bg" role="img" aria-label="גינה מעוצבת עם דשא, צמחייה ומרפסת עץ"></div>
+  <div class="hero-in">
+    <span class="hero-eyebrow">בס״ד · צפת והסביבה</span>
+    <h1>גינה בריאה ויפה, כל השנה.</h1>
+    <p class="sub">אביהו הגנן היהודי — תכנון, שיקום ואחזקת גינות, דשא סינטטי ושתילת עצים. עבודה יהודית אמינה ומקצועית.</p>
+    <div class="hero-cta">
+      <a class="btn btn-wa" href="https://wa.me/972522364264?text=%D7%94%D7%99%D7%99%20%D7%90%D7%91%D7%99%D7%94%D7%95%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%A6%D7%A2%D7%AA%20%D7%9E%D7%97%D7%99%D7%A8" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163A11.867 11.867 0 010 11.5C0 5.15 5.15 0 11.5 0 17.85 0 23 5.15 23 11.5S17.85 23 11.5 23a11.87 11.87 0 01-5.67-1.444L0 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.881.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.881-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/></svg>
+        וואטסאפ להצעת מחיר
+      </a>
+      <a class="btn btn-call" href="tel:+972522364264">☎ 052-236-4264</a>
+    </div>
+    <div class="hero-meta">
+      <span><i></i> גנן מנוסה</span>
+      <span><i></i> אספקה ממשתלת נופר וממשתלות נוספות</span>
+      <span><i></i> אחזקה חודשית קבועה</span>
+    </div>
+  </div>
+</header>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="wrap">
+    <span class="eyebrow">השירותים שלי</span>
+    <h2 class="title">כל מה שהגינה שלכם צריכה.</h2>
+    <p class="lede">מתכנון גינה חדשה ועד אחזקה שוטפת — אני מלווה אתכם משלב הרעיון, דרך השתילה והאספקה, ועד שמירה על גינה בריאה לאורך כל השנה.</p>
+    <div class="svc-grid">
+      <div class="svc"><div class="ic">📐</div><h3>תכנון ועיצוב גינות</h3><p>תכנון גינה חדשה או חידוש קיימת — לפי השטח, האקלים והטעם שלכם.</p></div>
+      <div class="svc"><div class="ic">🌱</div><h3>שיקום מדשאות וצמחייה</h3><p>החזרת גינה מוזנחת לחיים — אדמה, השקיה, דישון וצמחייה בריאה.</p></div>
+      <div class="svc"><div class="ic">🌸</div><h3>שתילת פרחים ועציצים</h3><p>פרחים עונתיים, שיחים, עציצים ואדניות — צבע וריח לאורך כל השנה.</p></div>
+      <div class="svc"><div class="ic">🌳</div><h3>כריתה וגיזום עצים</h3><p>גיזום מקצועי, עיצוב נוף וכריתת עצים בצורה בטוחה ונקייה.</p></div>
+      <div class="svc"><div class="ic">🌿</div><h3>כיסוי מדשאות</h3><p>מרבדי דשא טבעי או זריעה — שטח ירוק וצפוף שמחזיק שנים.</p></div>
+      <div class="svc"><div class="ic">🟩</div><h3>התקנת דשא סינטטי</h3><p>דשא סינטטי איכותי, מותקן יפה ונקי — ירוק כל השנה, בלי תחזוקה.</p></div>
+      <div class="svc"><div class="ic">🔁</div><h3>אחזקת גינות — ביקור חודשי</h3><p>מינוי קבוע שמחזיק לכם את הגינה מסודרת ובריאה, בלי להתעסק.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CATALOG -->
+<section class="catalog" id="catalog">
+  <div class="wrap">
+    <span class="eyebrow">הקטלוג שלי</span>
+    <h2 class="title">קטלוג צמחים ומוצרי גינון — עם מחירים.</h2>
+    <p class="lede">בארץ יש הכל — ואני מביא לכם הכל. הנה מבחר רחב ממה שאפשר להזמין דרכי, ישר ממשתלת נופר וממשתלות נוספות איכותיות. בחרו קטגוריה, חפשו, ושלחו לי בלחיצה בוואטסאפ.</p>
+    <div class="cat-note">⚠️ <b>המחירים להמחשה בלבד, "החל מ-"</b>, ואינם כוללים אספקה, שתילה והובלה. הצמח המדויק, המידה והמחיר הסופי — בתיאום אישי. דברו איתי לקבלת הצעה מדויקת.</div>
+    <div class="cat-tools">
+      <input class="cat-search" id="catSearch" type="search" placeholder="🔎 חיפוש צמח או מוצר…" aria-label="חיפוש בקטלוג">
+    </div>
+    <div class="cat-tools" id="catChips"></div>
+    <div class="cat-grid" id="catGrid"></div>
+    <p class="cat-count" id="catCount"></p>
+    <p class="cat-src">🌿 כל הצמחים ממשתלת נופר וממשתלות נוספות איכותיות בארץ — אספקה, שתילה ואחריות במקום.</p>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="why" id="why">
+  <div class="wrap">
+    <span class="eyebrow">למה לעבוד איתי</span>
+    <h2 class="title">גנן אחד — מהשתיל ועד הגינה הגמורה.</h2>
+    <p class="lede" style="color:rgba(255,255,255,.8)">למה לרוץ בין משתלות, להוביל ולשתול לבד? אני קונה ישירות מהמשתלה, מספק עד הבית, שותל מקצועי ושומר על הגינה — הכל ביד אחת, במחיר הוגן.</p>
+    <div class="why-grid">
+      <div class="why-card"><div class="ic">💰</div><h3>מחירי משתלה הוגנים</h3><p>אני קונה ישר ממשתלת נופר וממשתלות נוספות — אתם מקבלים מחיר טוב, בלי לרדוף אחרי המשתלות בעצמכם.</p></div>
+      <div class="why-card"><div class="ic">🚚</div><h3>אספקה + שתילה</h3><p>הצמחים מגיעים עד אליכם ונשתלים נכון — בעומק, במרווח ובאדמה הנכונה, שיחזיקו וישגשגו.</p></div>
+      <div class="why-card"><div class="ic">🧑‍🌾</div><h3>גנן מנוסה</h3><p>שנים של ניסיון בגינות פרטיות — יודע מה מתאים לאקלים של צפת והגליל, ומה ישרוד את הקיץ והחורף.</p></div>
+      <div class="why-card"><div class="ic">🤝</div><h3>עבודה יהודית אמינה</h3><p>מקצועית, נקייה ובזמן. אחזקה בביקור חודשי קבוע ושמירה על גינה בריאה לאורך זמן.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- MAINTENANCE -->
+<section>
+  <div class="wrap">
+    <div class="maint-card reveal">
+      <div>
+        <span class="eyebrow">אחזקה חודשית</span>
+        <h2 class="title" style="font-size:clamp(1.5rem,3.6vw,2.2rem)">מינוי אחזקה — והגינה תמיד מסודרת.</h2>
+        <p style="color:var(--ink-soft);margin:.4rem 0 0">ביקור חודשי קבוע שמחזיק לכם את הגינה בריאה ויפה, בלי שתצטרכו להתעסק:</p>
+        <ul class="maint-list">
+          <li>גיזום, עישוב וניקוי שוטף</li>
+          <li>דישון, בקרת השקיה ותיקוני טפטפות</li>
+          <li>טיפול במזיקים ומחלות צמחים</li>
+          <li>שתילה עונתית והחלפת פרחים</li>
+          <li>שמירה על דשא ומדשאות</li>
+        </ul>
+        <a class="btn btn-wa" style="margin-top:1.1rem" href="https://wa.me/972522364264?text=%D7%94%D7%99%D7%99%20%D7%90%D7%91%D7%99%D7%94%D7%95%2C%20%D7%9E%D7%A2%D7%A0%D7%99%D7%99%D7%9F%20%D7%90%D7%95%D7%AA%D7%99%20%D7%9E%D7%99%D7%A0%D7%95%D7%99%20%D7%90%D7%97%D7%96%D7%A7%D7%94%20%D7%97%D7%95%D7%93%D7%A9%D7%99" target="_blank" rel="noopener">לפרטים על מינוי אחזקה</a>
+      </div>
+      <div class="maint-media"><img src="img/garden-flowers.jpg" alt="גינה מטופחת עם פרחים ודשא" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+  <div class="wrap">
+    <span class="eyebrow">עבודות אחרונות</span>
+    <h2 class="title">גינות שעשיתי.</h2>
+    <p class="lede">קצת מהעבודות שלי בצפת והסביבה — מעיצוב והקמה ועד שיקום ואחזקה. לחצו להגדלה.</p>
+    <div class="g-grid" id="gGrid">
+      <figure class="tall"><img src="img/lush-garden-2.jpg" alt="גינה ירוקה עם דשא סינטטי וצמחייה"></figure>
+      <figure><img src="img/design-stepping-stones.jpg" alt="שביל אבני מדרך וחצץ דקורטיבי"></figure>
+      <figure><img src="img/synthetic-lawn-kids.jpg" alt="דשא סינטטי בחצר משפחתית"></figure>
+      <figure><img src="img/garden-flowers.jpg" alt="ערוגת פרחים צבעונית לצד שביל"></figure>
+      <figure><img src="img/stone-path-hedge.jpg" alt="שביל אבן עם גדר חיה מעוצבת"></figure>
+      <figure><img src="img/tree-care.jpg" alt="טיפול וגיזום עץ בגינה"></figure>
+      <figure><img src="img/path-gravel.jpg" alt="שביל חצץ עם שיחים וברושים"></figure>
+      <figure><img src="img/garden-seating.jpg" alt="פינת ישיבה בגינה על דשא"></figure>
+      <figure><img src="img/tree-planting.jpg" alt="שתילת עץ בחצר עם ריצוף"></figure>
+      <figure><img src="img/synthetic-lawn.jpg" alt="מדשאת דשא סינטטי ירוקה"></figure>
+      <figure><img src="img/garden-path-2.jpg" alt="שביל בטון עם צמחייה פורחת"></figure>
+      <figure><img src="img/garden-restoration.jpg" alt="שיקום גינה — הכנת קרקע"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="wrap contact-grid">
+    <div>
+      <span class="eyebrow" style="color:var(--leaf-soft)">צרו קשר</span>
+      <h2 class="title">בואו נתכנן את הגינה שלכם.</h2>
+      <p style="color:rgba(255,255,255,.85);max-width:42ch">משרתים את <b>צפת והסביבה</b>. שלחו הודעה בוואטסאפ או התקשרו — אשמח לשמוע מה אתם צריכים ולתת הצעת מחיר.</p>
+      <div class="contact-line"><span class="ic">☎</span><span><b>052-236-4264</b> · אביהו</span></div>
+      <div class="contact-line"><span class="ic">📍</span><span>צפת והסביבה · הגליל העליון</span></div>
+      <div class="contact-line"><span class="ic">💬</span><span>וואטסאפ — מענה מהיר</span></div>
+      <div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem">
+        <a class="btn btn-wa" href="https://wa.me/972522364264?text=%D7%94%D7%99%D7%99%20%D7%90%D7%91%D7%99%D7%94%D7%95%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%A6%D7%A2%D7%AA%20%D7%9E%D7%97%D7%99%D7%A8" target="_blank" rel="noopener">וואטסאפ</a>
+        <a class="btn btn-ghost" style="color:#fff;border-color:rgba(255,255,255,.45)" href="tel:+972522364264">התקשרו</a>
+      </div>
+    </div>
+    <form class="form" id="quoteForm" onsubmit="return sendQuote(event)">
+      <h3 style="font-family:'Heebo';font-weight:800;margin:0 0 .4rem">בקשת הצעת מחיר</h3>
+      <label for="qn">שם</label>
+      <input id="qn" required placeholder="השם שלכם">
+      <label for="qp">טלפון</label>
+      <input id="qp" required inputmode="tel" placeholder="050-0000000">
+      <label for="qm">מה תרצו? (גינה חדשה / אחזקה / דשא / צמחים…)</label>
+      <textarea id="qm" rows="3" placeholder="ספרו לי בכמה מילים"></textarea>
+      <button class="btn btn-wa" type="submit">שליחה בוואטסאפ</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <p style="font-family:'Suez One';color:#fff;font-size:1.2rem">אביהו הגנן היהודי 🌿</p>
+  <p>אחזקה ושיקום גינות · צפת והסביבה · <a href="tel:+972522364264">052-236-4264</a> · <a href="https://wa.me/972522364264" target="_blank" rel="noopener">וואטסאפ</a></p>
+  <p style="opacity:.6;font-size:.82rem;margin-top:1.2rem">בס״ד · עבודה יהודית אמינה ומקצועית · © <span id="yr"></span></p>
+</footer>
+
+<div class="sticky">
+  <a class="btn btn-wa" href="https://wa.me/972522364264" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M.057 24l1.687-6.163A11.867 11.867 0 010 11.5C0 5.15 5.15 0 11.5 0 17.85 0 23 5.15 23 11.5S17.85 23 11.5 23a11.87 11.87 0 01-5.67-1.444L0 24z"/></svg> וואטסאפ
+  </a>
+  <a class="btn btn-call" href="tel:+972522364264">☎ התקשרו</a>
+</div>
+
+<div class="lb" id="lb"><img id="lbImg" src="" alt=""><button id="lbX" aria-label="סגור">×</button></div>
+
+<script>
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+// ===== CATALOG DATA (edit prices/items here) — prices are "from", illustrative =====
+const WA = 'https://wa.me/972522364264?text=';
+const CATS = [
+  ['all','הכל'],['fruit','עצי פרי'],['deciduous','עצים נשירים'],['palms','דקלים ועצי נוי'],
+  ['shrubs','צמחי נוי ושיחים'],['flowers','פרחים ועונתיים'],['climbers','מטפסים'],
+  ['synthetic','דשא סינטטי'],['lawn','דשא ומדשאות'],['pots','עציצים ואדניות'],
+  ['urns','כדים וקישוט'],['materials','חצץ, אבן וחומרים']
+];
+const ITEMS = [
+  // fruit
+  ['fruit','עץ לימון','מניב, בעציץ',75,'יח׳'],['fruit','עץ תפוז','הדר מניב',80,'יח׳'],['fruit','קלמנטינה','הדר מתוק',80,'יח׳'],
+  ['fruit','עץ רימון','עמיד ויפה',65,'יח׳'],['fruit','עץ זית מניב','קלאסי לגינה',90,'יח׳'],['fruit','עץ תאנה','צל ופרי',60,'יח׳'],
+  ['fruit','אבוקדו','זן מניב',95,'יח׳'],['fruit','מנגו','טרופי',120,'יח׳'],['fruit','גפן יין','מטפסת',45,'יח׳'],
+  ['fruit','אפרסק / שזיף','נשיר מניב',70,'יח׳'],['fruit','פקאן','עץ אגוז',110,'יח׳'],['fruit','שסק (לוקוואט)','פרי אביבי',70,'יח׳'],
+  ['fruit','חרוב','עמיד ויובש',80,'יח׳'],['fruit','ליצ׳י','טרופי מיוחד',140,'יח׳'],
+  // deciduous
+  ['deciduous','צאלון נאה (דלוניקס)','פריחה אדומה',120,'יח׳'],['deciduous','סיגלון (יקרנדה)','פריחה סגולה',110,'יח׳'],
+  ['deciduous','אדר / שלכת','צבעי סתיו',130,'יח׳'],['deciduous','תות לבן ללא פרי','צל מהיר',90,'יח׳'],
+  ['deciduous','ערבה בוכייה','ליד מים',110,'יח׳'],['deciduous','צפצפה','צל מהיר',80,'יח׳'],
+  ['deciduous','קטלפה','עלים גדולים',120,'יח׳'],['deciduous','בוהיניה (סחלב עץ)','פריחה ורודה',110,'יח׳'],
+  // palms
+  ['palms','דקל וושינגטוניה','קלאסי וגבוה',250,'יח׳'],['palms','דקל קנרי','מרשים',350,'יח׳'],
+  ['palms','דקל תמר','אותנטי',300,'יח׳'],['palms','ליביסטונה','מניפה יפה',280,'יח׳'],
+  ['palms','קוקוס / טרופי','אקזוטי',320,'יח׳'],['palms','צ׳מרופס (דקל שיח)','נמוך ועמיד',180,'יח׳'],
+  ['palms','סייקס (זמיה)','עתיק מראה',150,'יח׳'],['palms','ברוש','חומת ירק',60,'יח׳'],
+  ['palms','אורן','עץ נוי',70,'יח׳'],['palms','פיקוס נאה','עץ נוי ירוק-עד',120,'יח׳'],
+  // shrubs
+  ['shrubs','בוגנוויליה','פריחה עזה',45,'יח׳'],['shrubs','לנטנה','עמידה ופורחת',18,'יח׳'],
+  ['shrubs','רוזמרין','תבלין ריחני',22,'יח׳'],['shrubs','לבנדר','ריחני וסגול',28,'יח׳'],
+  ['shrubs','הרדוף (אלגנדר)','גדר פורחת',40,'יח׳'],['shrubs','פיטוספורום','גדר חיה',35,'יח׳'],
+  ['shrubs','הדס','ירוק-עד ריחני',30,'יח׳'],['shrubs','אבליה','פריחה לבנה',35,'יח׳'],
+  ['shrubs','טוייה','גדר ירוקה',45,'יח׳'],['shrubs','יסמין','ריחני',35,'יח׳'],
+  ['shrubs','גרדניה','פרח לבן ריחני',40,'יח׳'],['shrubs','אגפנתוס','פריחה כחולה',28,'יח׳'],
+  ['shrubs','שיח אברהם','פרפרים',45,'יח׳'],['shrubs','קליאנדרה','פריחה אדומה',55,'יח׳'],
+  // flowers
+  ['flowers','פטוניה','עונתי צבעוני',8,'יח׳'],['flowers','ציפורן (דיאנטוס)','פריחה ארוכה',8,'יח׳'],
+  ['flowers','בגוניה','צל וצבע',10,'יח׳'],['flowers','שיח ורד','פריחה קלאסית',35,'יח׳'],
+  ['flowers','חרצית','שמשי וקליל',8,'יח׳'],['flowers','גזניה','עמיד לשמש',10,'יח׳'],
+  ['flowers','סלוויה','מושך פרפרים',12,'יח׳'],['flowers','גרניום (גרון)','קלאסי למרפסת',15,'יח׳'],
+  ['flowers','ויולה / בנפסג','חורפי',8,'יח׳'],['flowers','צמחי תבלין','בזיליקום/נענע/מרווה',12,'יח׳'],
+  ['flowers','פקעות עונתיות','כלנית/נרקיס',6,'יח׳'],
+  // climbers
+  ['climbers','יסמין מטפס','ריחני ומכסה',38,'יח׳'],['climbers','וויסטריה','פריחה נופלת',60,'יח׳'],
+  ['climbers','פסיפלורה','פרח שעונית',45,'יח׳'],['climbers','גפן בתולה','כיסוי קיר',40,'יח׳'],
+  ['climbers','תונברגיה','פריחה כתומה',30,'יח׳'],['climbers','מנדבילה','פרח אדום/ורוד',45,'יח׳'],
+  // synthetic
+  ['synthetic','דשא סינטטי 20 מ״מ','אספקה',55,'מ״ר'],['synthetic','דשא סינטטי 35 מ״מ','אספקה',70,'מ״ר'],
+  ['synthetic','דשא סינטטי 40 מ״מ פרימיום','אספקה',85,'מ״ר'],['synthetic','התקנת דשא סינטטי','כולל הכנת שטח',110,'מ״ר'],
+  // lawn
+  ['lawn','מרבדי דשא טבעי','אספקה',14,'מ״ר'],['lawn','זריעת דשא','הכנה וזריעה',10,'מ״ר'],
+  ['lawn','הכנת קרקע למדשאה','יישור ואדמה',25,'מ״ר'],
+  // pots
+  ['pots','עציץ טרקוטה קטן','חרס מסורתי',25,'יח׳'],['pots','עציץ בינוני','לצמחי נוי',45,'יח׳'],
+  ['pots','אדנית מלבנית','למרפסת',60,'יח׳'],['pots','עציץ גדול','לעצים/שיחים',90,'יח׳'],
+  ['pots','אדנית עץ / מתכת','מעוצבת',120,'יח׳'],
+  // urns
+  ['urns','כד קרמיקה דקורטיבי','קישוט גינה',150,'יח׳'],['urns','כד גדול אורבני','סטייטמנט',300,'יח׳'],
+  ['urns','אגרטל אבן','יוקרתי',250,'יח׳'],['urns','קישוט / פסל גינה','אקססוריז',120,'יח׳'],
+  // materials
+  ['materials','חצץ דקורטיבי','שק',18,'שק'],['materials','טוף אדום','שק',22,'שק'],
+  ['materials','אבני מדרך / לקט','לשבילים',25,'יח׳'],['materials','אדמת גן / קומפוסט','שק',16,'שק'],
+  ['materials','חיפוי קליפת עץ','מולץ׳',20,'שק'],['materials','בד יריעה נגד עשבייה','חיסכון בתחזוקה',8,'מ״ר'],
+];
+
+let activeCat='all', q='';
+const grid=document.getElementById('catGrid'), chipsEl=document.getElementById('catChips'), countEl=document.getElementById('catCount');
+CATS.forEach(([k,l])=>{const b=document.createElement('button');b.className='chip'+(k==='all'?' active':'');b.textContent=l;b.dataset.k=k;b.onclick=()=>{activeCat=k;[...chipsEl.children].forEach(c=>c.classList.remove('active'));b.classList.add('active');render();};chipsEl.appendChild(b);});
+function render(){
+  grid.innerHTML='';let n=0;
+  ITEMS.forEach(([cat,nm,desc,price,unit])=>{
+    const match=(activeCat==='all'||cat===activeCat)&&(q===''||(nm+desc).toLowerCase().includes(q));
+    if(!match)return;n++;
+    const el=document.createElement('div');el.className='item';
+    const msg=encodeURIComponent('היי אביהו, מעניין אותי: '+nm);
+    el.innerHTML='<div class="nm">'+nm+'</div><div class="desc">'+desc+'</div>'+
+      '<div class="pr">החל מ-'+price+' ₪ <span>/ '+unit+'</span></div>'+
+      '<a class="order" target="_blank" rel="noopener" href="'+WA+msg+'">💬 הזמנה בוואטסאפ</a>';
+    grid.appendChild(el);
+  });
+  countEl.textContent='מציג '+n+' פריטים · המחירים "החל מ-" ולהמחשה בלבד.';
+}
+document.getElementById('catSearch').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();render();});
+render();
+
+// quote form -> whatsapp
+function sendQuote(e){e.preventDefault();
+  const n=document.getElementById('qn').value,p=document.getElementById('qp').value,m=document.getElementById('qm').value;
+  const t=encodeURIComponent('היי אביהו, שמי '+n+' ('+p+'). '+(m||'אשמח להצעת מחיר לגינה.'));
+  window.open(WA+t,'_blank');return false;}
+
+// lightbox
+const lb=document.getElementById('lb'),lbImg=document.getElementById('lbImg');
+document.querySelectorAll('#gGrid img').forEach(img=>img.parentElement.addEventListener('click',()=>{lbImg.src=img.src;lbImg.alt=img.alt;lb.classList.add('open');}));
+document.getElementById('lbX').onclick=()=>lb.classList.remove('open');
+lb.addEventListener('click',e=>{if(e.target===lb)lb.classList.remove('open');});
+
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":["LocalBusiness","HomeAndConstructionBusiness"],
+  "name":"אביהו הגנן היהודי",
+  "description":"גנן מנוסה — תכנון, עיצוב, שיקום ואחזקת גינות, דשא סינטטי, שתילת עצים וגיזום, בצפת והסביבה.",
+  "image":"img/lush-garden-hero.jpg",
+  "telephone":"+972522364264",
+  "areaServed":{"@type":"Place","name":"צפת והסביבה, הגליל העליון"},
+  "address":{"@type":"PostalAddress","addressLocality":"צפת","addressRegion":"הגליל","addressCountry":"IL"},
+  "priceRange":"₪₪",
+  "makesOffer":[
+    {"@type":"Offer","itemOffered":{"@type":"Service","name":"תכנון ועיצוב גינות"}},
+    {"@type":"Offer","itemOffered":{"@type":"Service","name":"אחזקת גינות חודשית"}},
+    {"@type":"Offer","itemOffered":{"@type":"Service","name":"התקנת דשא סינטטי"}},
+    {"@type":"Offer","itemOffered":{"@type":"Service","name":"גיזום וכריתת עצים"}}
+  ]
+}
+</script>
+
+</body>
+</html>

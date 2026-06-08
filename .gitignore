@@ -1,0 +1,9 @@
+# raw phone originals & videos (kept locally, not deployed)
+IMG_*.PNG
+IMG_*.MOV
+*.mp4
+2/
+raw/
+process_images.py
+.DS_Store
+Thumbs.db
