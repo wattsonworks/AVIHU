@@ -6,5 +6,7 @@ IMG_*.MOV
 raw/
 process_images.py
 inject_catalog.py
+process_cat_images.py
+_catimg.json
 .DS_Store
 Thumbs.db

@@ -106,7 +106,34 @@
   .item .pr span{font-family:'Heebo';font-size:.72rem;color:var(--ink-soft);font-weight:600}
   .item .order{margin-top:.4rem;display:inline-flex;align-items:center;justify-content:center;gap:.35rem;background:var(--wa);color:#053d1c;font-weight:800;font-size:.82rem;padding:.45rem;border-radius:9px;text-decoration:none}
   .cat-count{font-size:.85rem;color:var(--ink-soft);margin-top:1rem}
-  .cat-src{margin-top:.4rem;font-weight:600;color:var(--green-deep)}
+  .cat-src{margin-top:1rem;font-weight:600;color:var(--green-deep)}
+  #catSearch{width:100%;margin:0 0 1rem;font-size:1rem;padding:.85rem 1.1rem}
+  /* visual category menu */
+  .catmenu{display:grid;gap:.7rem;grid-template-columns:repeat(2,1fr)}
+  @media(min-width:620px){.catmenu{grid-template-columns:repeat(3,1fr)}}
+  @media(min-width:980px){.catmenu{grid-template-columns:repeat(4,1fr)}}
+  .cattile{position:relative;border:0;padding:0;cursor:pointer;border-radius:16px;overflow:hidden;aspect-ratio:4/3;background:linear-gradient(135deg,var(--leaf),var(--green-deep));box-shadow:var(--shadow);font-family:'Heebo';transition:transform .18s,box-shadow .18s}
+  .cattile:hover{transform:translateY(-4px) scale(1.01);box-shadow:0 22px 50px -20px rgba(20,40,15,.6)}
+  .cattile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+  .cattile:hover img{transform:scale(1.09)}
+  .cattile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,40,22,.05) 0%,rgba(15,40,22,.15) 45%,rgba(15,40,22,.82) 100%)}
+  .cattile .emoji{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:3rem;opacity:.95}
+  .cattile .lbl{position:absolute;inset-block-end:0;inset-inline:0;z-index:1;padding:.7rem .85rem;text-align:start;color:#fff}
+  .cattile .lbl b{display:block;font-size:1.02rem;line-height:1.2;text-shadow:0 2px 10px rgba(0,0,0,.55)}
+  .cattile .cnt{font-size:.78rem;color:#dff3d6;font-weight:700}
+  /* category modal */
+  .modal{position:fixed;inset:0;z-index:130;display:none;align-items:flex-end;justify-content:center;background:rgba(15,30,15,.55);backdrop-filter:blur(4px)}
+  .modal.open{display:flex}
+  @media(min-width:700px){.modal{align-items:center;padding:1rem}}
+  .modal-box{background:var(--cream);width:100%;max-width:780px;max-height:88vh;display:flex;flex-direction:column;border-radius:20px 20px 0 0;overflow:hidden;box-shadow:0 -10px 50px rgba(0,0,0,.35)}
+  @media(min-width:700px){.modal-box{border-radius:20px}}
+  .modal-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 1.2rem;background:var(--green-deep);color:#fff}
+  .modal-head h3{font-family:'Heebo';font-weight:800;font-size:1.2rem;margin:0}
+  .modal-count{font-size:.8rem;color:var(--leaf-soft);font-weight:700}
+  .modal-head button{width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);color:#fff;font-size:1.4rem;cursor:pointer;flex:none}
+  .modal-items{overflow:auto;padding:1rem;display:grid;gap:.6rem;grid-template-columns:repeat(2,1fr);-webkit-overflow-scrolling:touch}
+  @media(min-width:560px){.modal-items{grid-template-columns:repeat(3,1fr)}}
+  .modal-foot{display:flex;align-items:center;justify-content:space-between;gap:.8rem;padding:.8rem 1.2rem;border-top:1px solid var(--sand);background:var(--paper);font-size:.88rem;color:var(--ink-soft)}
 
   /* WHY */
   .why{background:var(--green-deep);color:#fff;position:relative;overflow:hidden}
@@ -233,16 +260,12 @@
 <section class="catalog" id="catalog">
   <div class="wrap">
     <span class="eyebrow">הקטלוג שלי</span>
-    <h2 class="title">קטלוג צמחים ומוצרי גינון — עם מחירים.</h2>
-    <p class="lede">בארץ יש הכל — ואני מביא לכם הכל. הנה מבחר רחב ממה שאפשר להזמין דרכי, ישר ממשתלת נופר וממשתלות נוספות איכותיות. בחרו קטגוריה, חפשו, ושלחו לי בלחיצה בוואטסאפ.</p>
-    <div class="cat-note">⚠️ <b>המחירים להמחשה בלבד, "החל מ-"</b>, ואינם כוללים אספקה, שתילה והובלה. הצמח המדויק, המידה והמחיר הסופי — בתיאום אישי. דברו איתי לקבלת הצעה מדויקת.</div>
-    <div class="cat-tools">
-      <input class="cat-search" id="catSearch" type="search" placeholder="🔎 חיפוש צמח או מוצר…" aria-label="חיפוש בקטלוג">
-    </div>
-    <div class="cat-tools" id="catChips"></div>
-    <div class="cat-grid" id="catGrid"></div>
-    <p class="cat-count" id="catCount"></p>
-    <p class="cat-src">🌿 כל הצמחים ממשתלת נופר וממשתלות נוספות איכותיות בארץ — אספקה, שתילה ואחריות במקום.</p>
+    <h2 class="title">מה תרצו לגינה? 🌱</h2>
+    <p class="lede">בחרו קטגוריה — ותגלו מאות צמחים ומוצרים עם מחירים, ישר ממשתלת נופר וממשתלות נוספות. או פשוט חפשו מה שבא לכם.</p>
+    <input class="cat-search" id="catSearch" type="search" placeholder="🔎 חיפוש מהיר — דקל, ורד, דשא סינטטי…" aria-label="חיפוש בקטלוג">
+    <div class="cat-note">⚠️ <b>המחירים להמחשה בלבד, "החל מ-"</b>, ואינם כוללים אספקה, שתילה והובלה. למחיר מדויק — דברו איתי.</div>
+    <div class="catmenu" id="catMenu"></div>
+    <p class="cat-src">🌿 הכל ממשתלת נופר וממשתלות נוספות איכותיות — אספקה, שתילה ואחריות במקום.</p>
   </div>
 </section>
 
@@ -347,6 +370,21 @@
   <a class="btn btn-call" href="tel:+972522364264">☎ התקשרו</a>
 </div>
 
+<!-- category modal -->
+<div class="modal" id="catModal" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <div class="modal-head">
+      <div><h3 id="modalTitle">קטגוריה</h3><span class="modal-count" id="modalCount"></span></div>
+      <button id="modalX" aria-label="סגור">×</button>
+    </div>
+    <div class="modal-items" id="modalItems"></div>
+    <div class="modal-foot">
+      <span>לא מצאתם בדיוק מה שחיפשתם? יש עוד — דברו איתי 🌿</span>
+      <a class="btn btn-wa btn-sm" target="_blank" rel="noopener" href="https://wa.me/972522364264">וואטסאפ</a>
+    </div>
+  </div>
+</div>
+
 <div class="lb" id="lb"><img id="lbImg" src="" alt=""><button id="lbX" aria-label="סגור">×</button></div>
 
 <script src="catalog-data.js"></script>
@@ -357,25 +395,44 @@ document.getElementById('yr').textContent = new Date().getFullYear();
 const WA = 'https://wa.me/972522364264?text=';
 // CATS + ITEMS are defined in catalog-data.js
 
-let activeCat='all', q='';
-const grid=document.getElementById('catGrid'), chipsEl=document.getElementById('catChips'), countEl=document.getElementById('catCount');
-CATS.forEach(([k,l])=>{const b=document.createElement('button');b.className='chip'+(k==='all'?' active':'');b.textContent=l;b.dataset.k=k;b.onclick=()=>{activeCat=k;[...chipsEl.children].forEach(c=>c.classList.remove('active'));b.classList.add('active');render();};chipsEl.appendChild(b);});
-function render(){
-  grid.innerHTML='';let n=0;
-  ITEMS.forEach(([cat,nm,desc,price,unit])=>{
-    const match=(activeCat==='all'||cat===activeCat)&&(q===''||(nm+desc).toLowerCase().includes(q));
-    if(!match)return;n++;
-    const el=document.createElement('div');el.className='item';
-    const msg=encodeURIComponent('היי אביהו, מעניין אותי: '+nm);
-    el.innerHTML='<div class="nm">'+nm+'</div><div class="desc">'+desc+'</div>'+
-      '<div class="pr">החל מ-'+price+' ₪ <span>/ '+unit+'</span></div>'+
-      '<a class="order" target="_blank" rel="noopener" href="'+WA+msg+'">💬 הזמנה בוואטסאפ</a>';
-    grid.appendChild(el);
-  });
-  countEl.textContent='מציג '+n+' פריטים · המחירים "החל מ-" ולהמחשה בלבד.';
+// ===== visual category menu + popup =====
+const CAT_IMG = {"fruit":"fruit.webp","citrus":"citrus.webp","deciduous":"deciduous.webp","evergreen":"evergreen.webp","palms":"palms.webp","shrubs":"shrubs.webp","hedge":"hedge.webp","groundcover":"groundcover.webp","roses":"roses.webp","flowers":"flowers.webp","perennials":"perennials.webp","climbers":"climbers.webp","herbs":"herbs.webp","houseplants":"houseplants.webp","succulents":"succulents.webp","exotic":"exotic.webp","water":"water.webp","synthetic":"synthetic.webp","lawn":"lawn.webp","pots":"pots.webp","planters":"planters.webp","urns":"urns.webp","soil":"soil.webp","irrigation":"irrigation.webp","lighting":"lighting.webp","decking":"decking.webp","structures":"structures.webp","materials":"materials.webp","tools":"tools.webp","pest":"pest.webp","shade_climate":"shade_climate.webp","pots_irrigation_indoor":"pots_irrigation_indoor.webp","wildlife_pollinators":"wildlife_pollinators.webp","kids_decor_extras":"kids_decor_extras.webp"};
+const CAT_EMOJI = {fruit:'🍋',citrus:'🍊',deciduous:'🍁',evergreen:'🌳',palms:'🌴',shrubs:'🌿',hedge:'🌲',groundcover:'🍀',roses:'🌹',flowers:'🌸',perennials:'🪻',climbers:'🌺',herbs:'🌱',houseplants:'🪴',succulents:'🌵',exotic:'🦜',water:'🪷',synthetic:'🟩',lawn:'🌿',pots:'🪴',planters:'🪟',urns:'🏺',soil:'🟫',irrigation:'💧',lighting:'💡',decking:'🪵',structures:'⛱️',materials:'🪨',tools:'✂️',pest:'🧴',shade_climate:'☂️',pots_irrigation_indoor:'🚿',wildlife_pollinators:'🐝',kids_decor_extras:'✨'};
+const menu=document.getElementById('catMenu');
+const modal=document.getElementById('catModal'), mItems=document.getElementById('modalItems'), mTitle=document.getElementById('modalTitle'), mCount=document.getElementById('modalCount');
+const countOf=k=>ITEMS.reduce((a,it)=>a+(it[0]===k?1:0),0);
+const labelOf=k=>{const c=CATS.find(x=>x[0]===k);return c?c[1]:k;};
+CATS.filter(c=>c[0]!=='all').forEach(([k,l])=>{
+  const t=document.createElement('button');t.className='cattile';t.dataset.k=k;
+  const vis=CAT_IMG[k]?'<img loading="lazy" src="img/cat/'+CAT_IMG[k]+'" alt="'+l+'">':'<span class="emoji">'+(CAT_EMOJI[k]||'🌿')+'</span>';
+  t.innerHTML=vis+'<span class="lbl"><b>'+l+'</b><span class="cnt">'+countOf(k)+' פריטים »</span></span>';
+  t.onclick=()=>openCat(k);
+  menu.appendChild(t);
+});
+function itemCard([cat,nm,desc,price,unit]){
+  const msg=encodeURIComponent('היי אביהו, מעניין אותי: '+nm);
+  return '<div class="item"><div class="nm">'+nm+'</div><div class="desc">'+desc+'</div>'+
+    '<div class="pr">החל מ-'+price+' ₪ <span>/ '+unit+'</span></div>'+
+    '<a class="order" target="_blank" rel="noopener" href="'+WA+msg+'">💬 הזמנה בוואטסאפ</a></div>';
 }
-document.getElementById('catSearch').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();render();});
-render();
+function showModal(title,list){
+  mTitle.textContent=title;mCount.textContent=list.length+' פריטים · "החל מ-"';
+  mItems.innerHTML=list.length?list.map(itemCard).join(''):'<p style="grid-column:1/-1;padding:1rem;color:var(--ink-soft)">לא נמצאו פריטים. נסו חיפוש אחר או דברו איתי 🌿</p>';
+  mItems.scrollTop=0;modal.classList.add('open');document.body.style.overflow='hidden';
+}
+function openCat(k){showModal(labelOf(k),ITEMS.filter(it=>it[0]===k));}
+function closeModal(){modal.classList.remove('open');document.body.style.overflow='';}
+document.getElementById('modalX').onclick=closeModal;
+modal.addEventListener('click',e=>{if(e.target===modal)closeModal();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))closeModal();});
+let st;
+document.getElementById('catSearch').addEventListener('input',e=>{
+  const raw=e.target.value.trim(), q=raw.toLowerCase();clearTimeout(st);
+  st=setTimeout(()=>{
+    if(q.length<2){if(modal.classList.contains('open'))closeModal();return;}
+    showModal('תוצאות חיפוש: "'+raw+'"',ITEMS.filter(it=>(it[1]+' '+it[2]).toLowerCase().includes(q)));
+  },200);
+});
 
 // quote form -> whatsapp
 function sendQuote(e){e.preventDefault();
